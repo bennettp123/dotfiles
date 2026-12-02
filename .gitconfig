@@ -42,3 +42,8 @@
   insteadOf = https://bitbucket.org/stibodx/cocoapods.git
   insteadOf = git@ssh.bitbucket.org:stibodx/cocoapods.git
 
+[credential "https://github.com"]
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
