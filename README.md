@@ -18,7 +18,7 @@ highly opinionated&mdash;if you want to use it, you may need to fork it first ðŸ
 
 optional extras:
 * `brew install terminal-notifier` (optional)
-* `brew tap nodenv/nodenv && brew install nodenv-aliases nodenv`
+* `brew tap nodenv/nodenv && brew install nodenv nodenv-aliases nodenv-default-packages`
 * `brew install jenv`
 * `brew install rbenv`
 
