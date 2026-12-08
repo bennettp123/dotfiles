@@ -8,12 +8,19 @@ highly opinionated&mdash;if you want to use it, you may need to fork it first ðŸ
 
 * `brew install font-meslo-lg-nerd-font`
 * `brew install chroma`
-* `brew install terminal-notifier`
 * `brew install neovim` (optional)
 * `brew install fzf`
 * `brew install fd`
 * `brew install tree-sitter`
 * `brew install tree-sitter-cli`
+* `brew install stow`
+* `brew install starship`
+
+optional extras:
+* `brew install terminal-notifier` (optional)
+* `brew tap nodenv/nodenv && brew install nodenv-aliases nodenv`
+* `brew install jenv`
+* `brew install rbenv`
 
 ## installing the dotfiles
 
