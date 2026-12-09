@@ -49,12 +49,11 @@ warn_about_uncommitted_dotfiles_dc75e1() {
   [ -d "${_bennetts_dotfiles_source}" ] || return 0
   WARNING="$(<<EOF_7f55d7
     ${fg[red]}
-    warning${reset_color}: there are uncommitted dotfiles
-    in ${_bennetts_dotfiles_source}! to suppress this warning, commit
-    and push all modified dotfiles, or run the command below:
+    warning${reset_color}: there are uncommitted dotfiles in ${_bennetts_dotfiles_source}!
+    to suppress this warning, run the command below:
 
     ${fg_no_bold[white]}
-      commit_and_push_dotfiles
+      chezmoi push
     ${reset_color}
 EOF_7f55d7
   )"
