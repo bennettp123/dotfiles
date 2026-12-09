@@ -34,7 +34,7 @@ function missing_dependency() {
   local MESSAGE
   MESSAGE="missing ${3:-command} ${1}"
   HINT="${fg_bold[green]}hint${reset_color}: ${fg_bold[white]}${2}${reset_color}"
-  IGNORE_HINT="${fg[blue]}or run \`echo DOTFILES_IGNORE_DEPS+=("${1}") >> ~/.dotfiles-ignore-deps\` to suppress this message${reset_color}"
+  IGNORE_HINT="${fg[blue]}or run \`echo 'DOTFILES_IGNORE_DEPS+=(\"${1}\")' >> ~/.dotfiles-ignore-deps\` to suppress this message${reset_color}"
 
   if (( $DOTFILES_IGNORE_DEPS[(Ie)$1] )); then
     return
@@ -60,11 +60,11 @@ if ! command -v nodenv >/dev/null 2>&1; then
   missing_dependency nodenv '`brew install nodenv`'
 fi
 
-if ! nodenv commands | grep -qs '^alias$' >/dev/null; then
+if ! ( command -v nodenv >/dev/null 2>&1 && nodenv commands | grep -qs '^alias$' >/dev/null ); then
   missing_dependency 'nodenv alias' 'brew tap nodenv/nodenv && brew install nodenv-aliases' plugin
 fi
 
-if ! nodenv commands | grep -qs '^default-packages$' >/dev/null; then
+if ! ( command -v nodenv >/dev/null 2>&1 && nodenv commands | grep -qs '^default-packages$' >/dev/null ); then
   missing_dependency 'nodenv default-packages' 'brew install nodenv/nodenv/nodenv-default-packages' plugin
 fi
 
