@@ -3,6 +3,8 @@
 # This won't be added again if you remove it.
 #Include ~/.orbstack/ssh/config
 
+{{ if eq .chezmoi.os "darwin" }}
+
 # required by ssapi, apparently
 Host bastion
     User bennett.perkins
@@ -17,6 +19,8 @@ Host vs-ssh.visualstudio.com
 
 Host *
   IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+
+{{ end }}
 
 Host ugw unifi home
   User root
@@ -56,6 +60,8 @@ Match host cachyos exec "nc -n -G 1 -w 1 -z 103.155.37.31 %p >&2"
 Match host cachyos exec "nc -n -G 1 -w 1 -z 192.168.178.125 %p >&2"
   Hostname 192.168.178.125
 
+{{ if eq .chezmoi.os "darwin" }}
+
 # SSH over Session Manager
 Host i-* mi-*
   User bennett.perkins
@@ -70,4 +76,6 @@ Host branch-deploys 13.55.57.151
 
 Host 172.24.*
   ProxyCommand sh -c 'AWS_PROFILE=wandigital ssh -W "%h:%p" bennett.perkins@i-01dd3fb457c85bf0a'
+
+{{ end }}
 
