@@ -110,6 +110,11 @@ of the [Catppuccin Powerline](https://starship.rs/presets/catppuccin-powerline)
 preset&mdash;changes can be found in
 [`patches/starship-customizations.patch`][1].
 
+The prompt config is selected per machine via
+[`dot_config/starship.toml.tmpl`](dot_config/starship.toml.tmpl): hosts named
+`miniserver` get [`.starship_miniserver`](.starship_miniserver), every other
+host gets [`.starship_macos`](.starship_macos) (the patched preset below).
+
 Upstream changes can be applied by resetting the config and re-applying the
 customizations:
 
@@ -118,7 +123,7 @@ customizations:
 chezmoi cd
 
 # re-generate the preset
-starship preset catppuccin-powerline -o dot_config/starship.toml
+starship preset catppuccin-powerline -o .starship_macos
 
 # re-apply the changes from the patch
 git apply patches/starship-customizations.patch

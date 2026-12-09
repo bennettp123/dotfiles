@@ -1,5 +1,5 @@
 --- /var/folders/v2/db7y7prn7rz299rl3188lh6c0000gn/T/tmp.oLN0IlCiZS	2026-05-07 14:16:16
-+++ ./dot_config/starship.toml	2026-05-07 14:12:49
++++ ./.starship_macos	2026-05-07 14:12:49
 @@ -22,15 +22,39 @@
  $python\
  [](fg:green bg:sapphire)\

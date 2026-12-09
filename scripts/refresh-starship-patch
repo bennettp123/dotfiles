@@ -6,7 +6,7 @@ TMPFILE="$(mktemp)"
 trap "rm -f '${TMPFILE}'" EXIT
 trap "rm -f '${TMPFILE}'" INT
 
-SOURCE="./dot_config/starship.toml"
+SOURCE="./.starship_macos"
 PATCH="./patches/starship-customizations.patch"
 
 cd "${DOTFILES_SOURCE}" || exit 255

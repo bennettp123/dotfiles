@@ -1,0 +1,5 @@
+{{- if eq .chezmoi.hostname "miniserver" -}}
+{{-   include ".starship_miniserver" -}}
+{{- else -}}
+{{-   include ".starship_macos" -}}
+{{- end -}}
