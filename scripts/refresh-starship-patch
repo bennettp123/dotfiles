@@ -1,23 +1,18 @@
 #!/bin/bash
 
-if test -r "${BENNETTS_DOTFILES_CONFIG:-"${HOME}/.bennetts-dotfiles.config"}"; then
-  source "${BENNETTS_DOTFILES_CONFIG:-"${HOME}/.bennetts-dotfiles.config"}"
-fi
-
-DOTFILES_SOURCE="${DOTFILES_SOURCE:-"${HOME}/.dotfiles"}"
-DOTFILES_TARGET="${DOTFILES_TARGET:-"${HOME}"}"
+DOTFILES_SOURCE="${DOTFILES_SOURCE:-$(chezmoi source-path 2>/dev/null || echo "${HOME}/.local/share/chezmoi")}"
 
 TMPFILE="$(mktemp)"
-trap "rm -f '${TMFILE}'" EXIT
-trap "rm -f '${TMFILE}'" INT
+trap "rm -f '${TMPFILE}'" EXIT
+trap "rm -f '${TMPFILE}'" INT
 
-SOURCE="./.config/starship.toml"
+SOURCE="./dot_config/starship.toml"
 PATCH="./patches/starship-customizations.patch"
 
 cd "${DOTFILES_SOURCE}" || exit 255
 
 if ! [ -r "${SOURCE}" ]; then
-  echo "file not found: ${SOUERCE}" >&2
+  echo "file not found: ${SOURCE}" >&2
   exit 1
 fi
 

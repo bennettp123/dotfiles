@@ -1,0 +1,11 @@
+# Repo-only files that must not be installed into the home directory.
+#
+# chezmoi automatically ignores: .git, .chezmoiignore, .chezmoiscripts/,
+# .chezmoiexternal.toml, .chezmoivariant.*, .chezmoiversion, and any
+# entry whose name begins with a dot (home dotfiles use the `dot_`
+# prefix instead).
+
+README.md
+patches/
+scripts/
+system/

@@ -13,7 +13,7 @@ highly opinionated&mdash;if you want to use it, you may need to fork it first ðŸ
 * `brew install fd`
 * `brew install tree-sitter`
 * `brew install tree-sitter-cli`
-* `brew install stow`
+* `brew install chezmoi`
 * `brew install starship`
 
 optional extras:
@@ -24,29 +24,56 @@ optional extras:
 
 ## installing the dotfiles
 
+The dotfiles are managed with
+[chezmoi](https://www.chezmoi.io)&mdash;this repo _is_ the chezmoi source
+state. It uses chezmoi's naming convention for home dotfiles, e.g.
+`dot_zshrc` &rarr; `~/.zshrc` and `dot_config/` &rarr; `~/.config/`.
+Files that shouldn't be installed into the home directory (this README,
+`scripts/`, `system/`, ...) are excluded with
+[`.chezmoiignore`](.chezmoiignore).
+
 ```bash
-# clone this repo
-mkdir -p ~/src
-git clone <this-repo> ~/src/dotfiles
-cd ~/src/dotfiles
-
-# prepare folders
-scripts/prepare-target-folders
-scripts/fix-permissions
-
-brew install stow
-stow . -t ~
+brew install chezmoi
+chezmoi init --apply bennettp123/dotfiles
 ```
 
-`stow` will never delete anything it doesn't "own"; you'll need to
-clean up any existing files before running the commands above.
+`chezmoi init --apply` clones this repo into `~/.local/share/chezmoi` and
+applies it to your home directory. Unlike `stow`, chezmoi manages
+individual files (creating parent folders as needed), so there's no
+need to pre-create target folders, and unmanaged files like
+`~/.ssh/id_rsa` are never touched.
+
+chezmoi won't silently clobber existing files&mdash;when migrating an
+existing setup, review the pending changes first and let chezmoi walk
+you through conflicts:
+
+```bash
+chezmoi diff
+chezmoi apply
+```
+
+Some everyday commands:
+
+* `chezmoi status` / `chezmoi diff`&mdash;show drift between the home directory and the repo
+* `chezmoi re-add`&mdash;pull edits made to managed files back into the repo
+* `chezmoi update`&mdash;pull and apply changes from the remote repo
+
+## git signing key
+
+Commit signing uses an SSH key managed by [Secretive](https://github.com/maxgoedjen/secretive).
+On each device, `~/.ssh/git-signing-key.pub` is a symlink to the key
+exported by the agent&mdash;the exported filename is unique per device, so
+this used to be a manual setup step. It's now handled automatically by
+[`.chezmoiscripts/run_once_after_setup-git-signing-key.sh`](.chezmoiscripts/run_once_after_setup-git-signing-key.sh),
+which runs on `chezmoi apply`.
 
 ## custom helpers
 
-A custom helper script is installed, which warns noisily if dotfiles are
-modified without being committed & pushed.
+A custom zsh plugin is installed, which warns noisily if dotfiles are
+modified without being committed & pushed. The same plugin provides
+`commit_and_push_dotfiles` and `install_dotfiles` (`chezmoi apply`).
 
-There's currently no way to suppress this behaviour.
+There's currently no way to suppress the warning.
 
 ## system-level scripts
 
@@ -72,8 +99,11 @@ Upstream changes can be applied by resetting the config and re-applying the
 customizations:
 
 ```bash
+# enter the chezmoi source directory
+chezmoi cd
+
 # re-generate the preset
-starship preset catppuccin-powerline -o ~/.config/starship.toml
+starship preset catppuccin-powerline -o dot_config/starship.toml
 
 # re-apply the changes from the patch
 git apply patches/starship-customizations.patch
