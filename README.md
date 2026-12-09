@@ -82,6 +82,19 @@ The same source state applies on Linux, with a few differences:
   Android SDK, miniconda via Caskroom, homebrew) are guarded at runtime,
   so the same `~/.zshrc` etc. works on both platforms.
 
+## private dotfiles
+
+The private repo (`bennettp123/dotfiles-private` — currently just the aws
+profile config) is fetched by [`.chezmoiexternal.toml`](.chezmoiexternal.toml)
+into `~/.dotfiles-private`, and wired into the home directory by
+[`.chezmoiscripts/run_after_link-private-dotfiles.sh`](.chezmoiscripts/run_after_link-private-dotfiles.sh)
+(`~/.aws/config`, `~/.aws/credentials.example`).
+
+The fetch uses git over SSH, so machines applying this source state need read
+access to the private repo (e.g. a deploy key on miniserver). The clone is a
+normal git checkout&mdash;commit and push there as usual; chezmoi refreshes it
+roughly weekly.
+
 ## custom helpers
 
 A custom zsh plugin is installed, which warns noisily if dotfiles are

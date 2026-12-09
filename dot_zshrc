@@ -79,9 +79,6 @@ zinit snippet OMZP::colorize
 zinit ice as"completion"; zinit snippet OMZP::docker/completions/_docker
 zinit ice as"completion"; zinit snippet ~/.zsh-plugins/container/_container
 zinit snippet ~/.zsh-plugins/bennetts-dotfiles/bennetts-dotfiles.plugin.zsh
-if [ -r ~/.zsh-plugins/bennetts-private-dotfiles/bennetts-private-dotfiles.plugin.zsh ]; then
-  zinit snippet ~/.zsh-plugins/bennetts-private-dotfiles/bennetts-private-dotfiles.plugin.zsh
-fi
 
 function _az2aws() {
   ## todo use [mise](https://mise.jdx.dev) instead?

@@ -1,0 +1,13 @@
+# The private dotfiles repo (aws profiles, private zsh plugin) is fetched
+# into ~/.dotfiles-private and wired into the home directory by
+# .chezmoiscripts/run_after_link-private-dotfiles.sh.
+#
+# Fetching uses git over SSH, so machines applying this source state need
+# read access to the private repo (e.g. a deploy key on miniserver).
+#
+# refreshPeriod is deliberately generous: the clone at ~/.dotfiles-private
+# is a normal git checkout, so commit/push there as usual.
+[".dotfiles-private"]
+    type = "git-repo"
+    url = "git@github.com:bennettp123/dotfiles-private.git"
+    refreshPeriod = "168h"
