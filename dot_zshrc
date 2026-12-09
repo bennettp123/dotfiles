@@ -111,10 +111,14 @@ export WORDCHARS='*?_-.[]~&;!#$%^(){}<>@,:'
 if command -v brew >/dev/null 2>&1; then
   fpath=("$(brew --prefix)/share/zsh/site-functions" $fpath)
 fi
-eval "$(nodenv init - zsh)"
-if command -v pyenv >/dev/null 2>&1; then eval "$(pyenv init - zsh)"; fi
-eval "$(rbenv init - zsh)"
-export PATH="$HOME/.jenv/bin:$PATH"; eval "$(jenv init -)"
+
+if command -v nodenv >/dev/null 2>&1; then eval "$(nodenv init - zsh)"; fi
+if command -v pyenv  >/dev/null 2>&1; then eval "$(pyenv  init - zsh)"; fi
+if command -v rbenv  >/dev/null 2>&1; then eval "$(rbenv  init - zsh)"; fi
+if command -v jenv   >/dev/null 2>&1; then
+  export PATH="$HOME/.jenv/bin:$PATH"
+  eval "$(jenv init -)"
+fi
 
 # other stuff below, possibly broken 🤷🏼😅
 

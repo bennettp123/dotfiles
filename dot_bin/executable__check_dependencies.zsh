@@ -11,6 +11,10 @@
 
 colors >/dev/null 2>&1 || :
 
+if [ -r "${HOME}/.dotfiles-ignore-deps" ]; then
+  source "${HOME}/.dotfiles-ignore-deps"
+fi
+
 FIRST_MESSAGE="${fg[reg]}warning${fg[yellow]}: you have missing dependencies!${reset_color}"
 unset SOME_WERE_MISSING
 
@@ -30,8 +34,14 @@ function missing_dependency() {
   local MESSAGE
   MESSAGE="missing ${3:-command} ${1}"
   HINT="${fg_bold[green]}hint${reset_color}: ${fg_bold[white]}${2}${reset_color}"
+  IGNORE_HINT="${fg[blue]}or run \`echo DOTFILES_IGNORE_DEPS+=("${1}") >> ~/.dotfiles-ignore-deps\` to suppress this message${reset_color}"
+
+  if (( $DOTFILES_IGNORE_DEPS[(Ie)$1] )); then
+    return
+  fi
+
   if [ -n "${2}" ]; then
-    MESSAGE="${MESSAGE} (${HINT})"
+    MESSAGE="${MESSAGE} (${HINT}) (${IGNORE_HINT})"
   fi
   if [ -n "${FIRST_MESSAGE}" ]; then
     echo >&2
