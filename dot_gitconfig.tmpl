@@ -1,7 +1,7 @@
 [user]
   email = 1610227+bennettp123@users.noreply.github.com
   name = Bennett Perkins
-
+{{ if eq .chezmoi.os "darwin" }}
   # this will be different on each machine, so it should be a symlink
   # to the desired signing key.
   signingKey = ~/.ssh/git-signing-key.pub
@@ -15,7 +15,11 @@
 [gpg "ssh"]
   allowedSignersFile = ~/.gitallowedsigners
   program = git-gpg-ssh-wrapper.sh
-
+{{ else }}
+# commit signing uses Secretive, which is macOS-only
+[commit]
+  gpgsign = false
+{{ end }}
 [core]
   excludesfile = ~/.gitignore-global
 
@@ -41,9 +45,9 @@
   insteadOf = "https://jira.stibodx.com/stash/scm/ccidist/cocoapods.git"
   insteadOf = https://bitbucket.org/stibodx/cocoapods.git
   insteadOf = git@ssh.bitbucket.org:stibodx/cocoapods.git
-
+{{ if eq .chezmoi.os "darwin" }}
 [credential "https://github.com"]
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = !/opt/homebrew/bin/gh auth git-credential
-
+{{ end }}

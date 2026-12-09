@@ -17,6 +17,7 @@ highly opinionated&mdash;if you want to use it, you may need to fork it first ðŸ
 * `brew install starship`
 
 optional extras:
+
 * `brew install terminal-notifier` (optional)
 * `brew tap nodenv/nodenv && brew install nodenv nodenv-aliases nodenv-default-packages`
 * `brew install jenv`
@@ -66,6 +67,20 @@ exported by the agent&mdash;the exported filename is unique per device, so
 this used to be a manual setup step. It's now handled automatically by
 [`.chezmoiscripts/run_once_after_setup-git-signing-key.sh`](.chezmoiscripts/run_once_after_setup-git-signing-key.sh),
 which runs on `chezmoi apply`.
+
+## linux support
+
+The same source state applies on Linux, with a few differences:
+
+* `dot_macos` and `Library/` (VS Code settings, ccache config) are skipped
+  via a conditional entry in [`.chezmoiignore`](.chezmoiignore).
+* Commit signing is disabled (`gpgsign = false`): Secretive is macOS-only,
+  and the signing-key run script skips itself when the agent isn't present.
+* The `gh` credential helper (hardcoded to the macOS homebrew path) is not
+  configured.
+* macOS-specific paths in the shell configs (Postgres.app, Tailscale,
+  Android SDK, miniconda via Caskroom, homebrew) are guarded at runtime,
+  so the same `~/.zshrc` etc. works on both platforms.
 
 ## custom helpers
 

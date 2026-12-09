@@ -111,7 +111,9 @@ alias aws-ecr-login=aws-login-ecr
 #     --> add '@,:'
 export WORDCHARS='*?_-.[]~&;!#$%^(){}<>@,:'
 
-fpath=("$(brew --prefix)/share/zsh/site-functions" $fpath)
+if command -v brew >/dev/null 2>&1; then
+  fpath=("$(brew --prefix)/share/zsh/site-functions" $fpath)
+fi
 eval "$(nodenv init - zsh)"
 if command -v pyenv >/dev/null 2>&1; then eval "$(pyenv init - zsh)"; fi
 eval "$(rbenv init - zsh)"
@@ -125,13 +127,23 @@ export PATH="$HOME/.jenv/bin:$PATH"; eval "$(jenv init -)"
 source "${HOME}/.aws-helpers.sh"
 
 path=($HOME/.docker/bin $path)
-export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
 
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
+# Postgres.app is macOS-only
+if [ -d "/Applications/Postgres.app" ]; then
+  export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
+fi
 
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/platform-tools
+# zulu-17 JDK path is macOS-specific; only set it if it exists
+if [ -d "/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home" ]; then
+  export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
+fi
+
+# ~/Library/Android/sdk is the macOS SDK location (Linux uses ~/Android/Sdk)
+if [ "$(uname)" = "Darwin" ]; then
+  export ANDROID_HOME=$HOME/Library/Android/sdk
+  export PATH=$PATH:$ANDROID_HOME/emulator
+  export PATH=$PATH:$ANDROID_HOME/platform-tools
+fi
 
 # use the right version of homebrew (rosetta vs arm)
 if [ "$(arch)" = "i386" ]; then
@@ -159,7 +171,7 @@ source ~/.bin/_check_dependencies.zsh
 #  fi
 #}
 
-if ! command -v tailscale >/dev/null 2>&1; then
+if [ "$(uname)" = "Darwin" ] && ! command -v tailscale >/dev/null 2>&1; then
   alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 fi
 
@@ -174,32 +186,39 @@ COMPOSE_BAKE=true
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$("$(brew --prefix)/Caskroom/miniconda/base/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "$(brew --prefix)/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
-        . "$(brew --prefix)/Caskroom/miniconda/base/etc/profile.d/conda.sh"
-    else
-        export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
-    fi
+# (paths below are for miniconda installed via the macOS homebrew Caskroom)
+if [ "$(uname)" = "Darwin" ]; then
+  __conda_setup="$("$(brew --prefix)/Caskroom/miniconda/base/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
+  if [ $? -eq 0 ]; then
+      eval "$__conda_setup"
+  else
+      if [ -f "$(brew --prefix)/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
+          . "$(brew --prefix)/Caskroom/miniconda/base/etc/profile.d/conda.sh"
+      else
+          export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
+      fi
+  fi
+  unset __conda_setup
 fi
-unset __conda_setup
 # <<< conda initialize <<<
 
-# set up ccache
-path=("$(brew --prefix)/opt/ccache/libexec" $path)
+# set up ccache (homebrew)
+if command -v brew >/dev/null 2>&1; then
+  path=("$(brew --prefix)/opt/ccache/libexec" $path)
+fi
 
 if command -v eza >/dev/null 2>&1 && [[ -o interactive ]]; then
   alias ls='eza --hyperlink --group --icons=auto'
 fi
 
-# if nothing else is available, use mysql from mysql-client
-path=($path "$(brew --prefix)/opt/mysql-client/bin" )
+if command -v brew >/dev/null 2>&1; then
+  # if nothing else is available, use mysql from mysql-client
+  path=($path "$(brew --prefix)/opt/mysql-client/bin" )
 
-# prefer some homebrew-provided utils
-path=("$(brew --prefix)/opt/curl/bin" $path)
-path=("$(brew --prefix)/opt/bind/bin" $path)
+  # prefer some homebrew-provided utils
+  path=("$(brew --prefix)/opt/curl/bin" $path)
+  path=("$(brew --prefix)/opt/bind/bin" $path)
+fi
 
 # use cocoapods from bundler, if available
 alias pod='function __podwrapper_2c8b9fc4() { bundle exec -- bash -c "command -v pod" >/dev/null 2>&1 && bundle exec -- pod "${@}" || pod "${@}" }; __podwrapper_2c8b9fc4'
@@ -214,7 +233,7 @@ alias wake-cachy='wake-cachyos'
 
 
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/bennett.perkins/.docker/completions $fpath)
+fpath=("${HOME}/.docker/completions" $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions

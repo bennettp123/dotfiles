@@ -1,9 +1,11 @@
 # The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/bennett/.docker/bin"
+export PATH="$PATH:${HOME}/.docker/bin"
 # End of Docker Desktop section.
 
 # homebrew
-eval "$("$(brew --prefix)/bin/brew" shellenv)"
+if command -v brew >/dev/null 2>&1; then
+  eval "$("$(brew --prefix)/bin/brew" shellenv)"
+fi
 
 if ! echo "$PATH" | grep -q '${HOME}/.local/bin'; then
   PATH="${HOME}/.local/bin:${PATH}"

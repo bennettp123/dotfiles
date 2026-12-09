@@ -9,3 +9,11 @@ README.md
 patches/
 scripts/
 system/
+
+# macOS-only files; skipped on other platforms (e.g. Linux).
+# Library/ holds the macOS paths for VS Code settings and the ccache
+# config, which are not installed on other platforms for now.
+{{ if ne .chezmoi.os "darwin" }}
+.macos
+Library/
+{{ end }}

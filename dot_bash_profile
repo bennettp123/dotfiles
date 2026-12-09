@@ -1,5 +1,5 @@
 # The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/bennett/.docker/bin"
+export PATH="$PATH:${HOME}/.docker/bin"
 # End of Docker Desktop section.
 
 export GEM_HOME=$HOME/.gem
@@ -11,7 +11,7 @@ eval "$(jenv init -)"
 eval "$(nodenv init - bash)"
 
 # set up ccache
-if [ -d "$(brew --prefix)/opt/ccache/libexec" ]; then
+if command -v brew >/dev/null 2>&1 && [ -d "$(brew --prefix)/opt/ccache/libexec" ]; then
   export PATH="$(brew --prefix)/opt/ccache/libexec:$PATH"
 fi
 
